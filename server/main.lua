@@ -123,8 +123,8 @@ RegisterNetEvent('qb-streetraces:RaceWon', function(raceId)
     if GetGameTimer() < race.earliestFinish or getJoinedRace(license) ~= raceId then return end
 
     local ped = GetPlayerPed(src)
-    local finishCoords = vec3(race.endx, race.endy, race.endz)
-    if ped == 0 or GetVehiclePedIsIn(ped, false) == 0 or #(GetEntityCoords(ped) - finishCoords) > 20.0 then return end
+    local finishCoords = vec2(race.endx, race.endy)
+    if ped == 0 or GetVehiclePedIsIn(ped, false) == 0 or #(GetEntityCoords(ped).xy - finishCoords) > 20.0 then return end
 
     race.finished = true
     player.Functions.AddMoney('cash', race.pot, 'race-won')
